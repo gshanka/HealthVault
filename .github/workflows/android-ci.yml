@@ -26,20 +26,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Check Gradle wrapper
-        id: gradle
-        run: |
-          if [ -f gradlew ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Validate Android setup files
         run: python3 -c "import tomllib, xml.etree.ElementTree as ET; tomllib.load(open('gradle/libs.versions.toml', 'rb')); ET.parse('app/src/main/AndroidManifest.xml')"
 
       - name: Run unit tests and lint
-        if: steps.gradle.outputs.present == 'true'
         run: |
           chmod +x gradlew
           ./gradlew testDebugUnitTest lintDebug

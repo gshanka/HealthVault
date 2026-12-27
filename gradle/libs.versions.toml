@@ -7,7 +7,7 @@ hiltNavigationCompose = "1.4.0"
 coreKtx = "1.20.0"
 lifecycle = "2.11.1"
 activityCompose = "1.13.1"
-composeBom = "2026.12.00"
+composeBom = "2026.06.01"
 navigationCompose = "2.10.2"
 room = "2.8.5"
 sqlite = "2.7.1"
@@ -50,7 +50,6 @@ mlkit-text-recognition-devanagari = { group = "com.google.mlkit", name = "text-r
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
