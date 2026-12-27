@@ -6,6 +6,10 @@ plugins {
 
 apply(plugin = "org.jetbrains.kotlin.plugin.compose")
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 android {
     namespace = "com.gshanka.healthvault"
     compileSdk = 35
