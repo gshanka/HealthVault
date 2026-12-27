@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+apply(plugin = "org.jetbrains.kotlin.plugin.compose")
+
 android {
     namespace = "com.gshanka.healthvault"
     compileSdk = 35
