@@ -65,6 +65,8 @@ dependencies {
     ksp(libs.kotlin.metadata.jvm)
     ksp(libs.androidx.room.compiler)
 
+    annotationProcessor(libs.kotlin.metadata.jvm)
+
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
 
