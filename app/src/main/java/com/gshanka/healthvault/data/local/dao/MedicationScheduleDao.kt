@@ -23,6 +23,9 @@ interface MedicationScheduleDao {
     )
     fun observeActiveByMember(memberId: Long): Flow<List<MedicationSchedule>>
 
+    @Query("SELECT * FROM medication_schedules WHERE isActive = 1 ORDER BY startDateEpoch DESC")
+    suspend fun getActiveAll(): List<MedicationSchedule>
+
     @Query("SELECT * FROM medication_schedules WHERE id = :id")
     suspend fun getById(id: Long): MedicationSchedule?
 
