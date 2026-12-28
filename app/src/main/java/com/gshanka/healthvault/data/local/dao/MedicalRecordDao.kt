@@ -33,6 +33,9 @@ interface MedicalRecordDao {
     @Insert
     suspend fun insert(record: MedicalRecord): Long
 
+    @Insert
+    suspend fun insertAll(records: List<MedicalRecord>)
+
     @Update
     suspend fun update(record: MedicalRecord)
 
