@@ -36,6 +36,18 @@
                 <data android:mimeType="application/pdf" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name="com.gshanka.healthvault.reminder.MedicationReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.gshanka.healthvault.reminder.ReminderBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
