@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import dagger.hilt.android.AndroidEntryPoint
+import com.gshanka.healthvault.ui.HealthVaultNavHost
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                Text("HealthVault")
+                HealthVaultNavHost(activity = this@MainActivity)
             }
         }
     }

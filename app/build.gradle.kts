@@ -64,11 +64,14 @@ dependencies {
     ksp(libs.hilt.compiler)
     ksp(libs.kotlin.metadata.jvm)
     ksp(libs.androidx.room.compiler)
+    kspTest(libs.hilt.compiler)
+    kspTest(libs.kotlin.metadata.jvm)
 
     annotationProcessor(libs.kotlin.metadata.jvm)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.hilt.android.testing)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
