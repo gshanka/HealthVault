@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gshanka.healthvault.data.local.entity.FamilyMember
 import com.gshanka.healthvault.data.local.entity.MedicalRecord
+import com.gshanka.healthvault.ui.components.BatteryOptimizationCard
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -36,6 +37,7 @@ import java.util.Locale
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
+    onScanDocuments: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -77,6 +79,21 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(16.dp),
             )
+        }
+
+        BatteryOptimizationCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+        )
+
+        Button(
+            onClick = onScanDocuments,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        ) {
+            Text("Scan prescription")
         }
 
         OutlinedTextField(

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -94,6 +95,17 @@ fun DocumentScannerScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(if (isLaunchingScanner) "Opening scanner…" else "Scan prescription")
+        }
+
+        TextButton(
+            onClick = {
+                viewModel.onDismissed()
+                onFinished()
+            },
+            enabled = !state.isSaving && !isLaunchingScanner,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text("Cancel")
         }
 
         scanError?.let { error ->
